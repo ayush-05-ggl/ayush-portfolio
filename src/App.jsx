@@ -3,6 +3,8 @@ import Scene from "./components/Scene";
 import Overlay from "./components/Overlay";
 import { PROJECTS } from "./data/projects";
 import LoaderScreen from "./components/LoaderScreen";
+import DeveloperTerminal from "./components/developer/DeveloperTerminal";
+import AIDigitalTwin from "./components/ai/AIDigitalTwin";
 
 export default function App() {
   const scrollRef = useRef(null);
@@ -62,6 +64,12 @@ export default function App() {
         onToggleQuality={() => setQuality((q) => (q === "high" ? "low" : "high"))}
         section={section}
       />
+      <DeveloperTerminal
+          projects={PROJECTS}
+          onSelectProject={setSelectedProject}
+          onNavigate={scrollToId}
+      />
+       <AIDigitalTwin />
     </div>
   );
 }
